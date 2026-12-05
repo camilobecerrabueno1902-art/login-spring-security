@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Inicio</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <h1>Sistema de Login</h1>
+    <p>Spring Boot + Spring Security + Thymeleaf.</p>
+
+    <div sec:authorize="!isAuthenticated()">
+        <a class="btn" th:href="@{/login}">Iniciar sesión</a>
+        <a class="btn btn-gray" th:href="@{/register}">Registrarse</a>
+    </div>
+
+    <div sec:authorize="isAuthenticated()">
+        <p>Sesión activa como <strong sec:authentication="name">usuario</strong>.</p>
+        <a class="btn" th:href="@{/dashboard}">Ir al dashboard</a>
+    </div>
+</div>
+</body>
+</html>

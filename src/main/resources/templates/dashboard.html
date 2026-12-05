@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container wide">
+    <h1>Dashboard</h1>
+    <p>Bienvenido, <strong sec:authentication="name">usuario</strong>.</p>
+    <p>Rol(es): <span class="badge" sec:authentication="principal.authorities">ROLE_USER</span></p>
+
+    <div class="alert alert-info" sec:authorize="hasRole('ADMIN')">
+        Eres administrador: puedes ver la gestión de usuarios.
+    </div>
+    <div class="alert alert-info" sec:authorize="hasRole('USER')">
+        Eres un usuario estándar.
+    </div>
+
+    <nav>
+        <a class="btn" sec:authorize="hasRole('ADMIN')" th:href="@{/admin/users}">Administrar usuarios</a>
+        <a class="btn btn-gray" th:href="@{/}">Inicio</a>
+        <form th:action="@{/logout}" method="post" style="margin:0">
+            <button type="submit" class="btn-danger">Cerrar sesión</button>
+        </form>
+    </nav>
+</div>
+</body>
+</html>

@@ -1,0 +1,28 @@
+# Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+.factorypath
+*.swp
+
+# SO
+.DS_Store
+Thumbs.db
+
+# Logs y datos locales
+*.log
+data/
+*.mv.db
+*.trace.db
+
+# Credenciales
+application-local.properties
+application-prod.properties
+.env

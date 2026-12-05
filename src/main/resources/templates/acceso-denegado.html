@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Acceso denegado</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <h2>Acceso denegado (403)</h2>
+    <div class="alert alert-error">No tienes permisos para ver esta página.</div>
+    <a class="btn" th:href="@{/dashboard}">Volver al dashboard</a>
+</div>
+</body>
+</html>

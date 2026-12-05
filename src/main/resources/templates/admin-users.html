@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Usuarios</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container wide">
+    <h1>Usuarios registrados (solo ADMIN)</h1>
+    <table>
+        <thead>
+        <tr><th>ID</th><th>Usuario</th><th>Correo</th><th>Rol</th><th>Activo</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="u : ${users}">
+            <td th:text="${u.id}">1</td>
+            <td th:text="${u.username}">admin</td>
+            <td th:text="${u.email}">a@a.com</td>
+            <td><span class="badge" th:text="${u.role}">ROLE_USER</span></td>
+            <td th:text="${u.enabled} ? 'Sí' : 'No'">Sí</td>
+        </tr>
+        </tbody>
+    </table>
+    <a class="btn btn-gray" th:href="@{/dashboard}">Volver</a>
+</div>
+</body>
+</html>

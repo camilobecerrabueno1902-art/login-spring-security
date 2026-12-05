@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Iniciar sesión</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <h2>Iniciar sesión</h2>
+
+    <div class="alert alert-error" th:if="${param.error}">Usuario o contraseña incorrectos.</div>
+    <div class="alert alert-ok" th:if="${param.logout}">Has cerrado sesión correctamente.</div>
+    <div class="alert alert-ok" th:if="${param.registered}">Registro exitoso. Ya puedes iniciar sesión.</div>
+
+    <!-- th:action agrega automáticamente el token CSRF oculto -->
+    <form th:action="@{/login}" method="post">
+        <label for="username">Usuario</label>
+        <input type="text" id="username" name="username" required autofocus>
+
+        <label for="password">Contraseña</label>
+        <input type="password" id="password" name="password" required>
+
+        <button type="submit">Entrar</button>
+    </form>
+
+    <div class="links">
+        ¿No tienes cuenta? <a th:href="@{/register}">Regístrate</a><br>
+        <a th:href="@{/}">Volver al inicio</a>
+    </div>
+</div>
+</body>
+</html>
