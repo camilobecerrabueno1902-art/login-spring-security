@@ -3,7 +3,6 @@
 Proyecto académico: sistema de autenticación y autorización con contraseñas encriptadas (BCrypt),
 roles (`ROLE_ADMIN`, `ROLE_USER`), registro de usuarios y vistas Thymeleaf.
 
-> **Integrantes del grupo:** _(escribir nombres aquí)_
 > **Entrega:** proyecto de login funcional (independiente / listo para integrar al proyecto del Corte 3).
 
 ## Requisitos
